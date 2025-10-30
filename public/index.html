@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskify - Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- 🟢 LOGIN SECTION -->
+    <section id="loginSection" class="card active">
+      <h2>Welcome to Taskify</h2>
+      <p class="subtitle">Login to manage your tasks</p>
+
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+
+      <button onclick="login()">Login</button>
+      <p>Don't have an account? <span class="link" onclick="showRegister()">Register here</span></p>
+    </section>
+
+    <!-- 🟣 REGISTER SECTION -->
+    <section id="registerSection" class="card">
+      <h2>Create Account</h2>
+      <p class="subtitle">Register and start organizing your day</p>
+
+      <input type="text" id="registerName" placeholder="Full Name" required />
+      <input type="email" id="registerEmail" placeholder="Email" required />
+      <input type="password" id="registerPassword" placeholder="Password" required />
+
+      <button onclick="register()">Register</button>
+      <p>Already have an account? <span class="link" onclick="showLogin()">Login here</span></p>
+    </section>
+
+    <!-- 🔵 TASK SECTION -->
+    <section id="tasksSection" class="card">
+      <h2>Your Tasks 📝</h2>
+
+      <div class="add-task">
+        <input type="text" id="taskInput" placeholder="Enter a new task" />
+        <button onclick="addTask()">Add</button>
+      </div>
+
+      <div class="task-controls">
+        <div class="filter-group">
+          <select id="statusFilter" onchange="applyFilters()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+
+          <select id="priorityFilter" onchange="applyFilters()">
+            <option value="">All Priority</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="sort-group">
+          <select id="sortBy" onchange="applySort()">
+            <option value="createdAt">Created Date</option>
+            <option value="priority">Priority</option>
+            <option value="status">Status</option>
+            <option value="title">Title</option>
+          </select>
+          <button id="sortOrder" onclick="toggleSortOrder()">
+            <span class="sort-icon">↓</span>
+          </button>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
